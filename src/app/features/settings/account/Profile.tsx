@@ -3,7 +3,6 @@ import React, {
   FormEventHandler,
   useCallback,
   useEffect,
-  useMemo,
   useState,
 } from 'react';
 import {
@@ -40,9 +39,10 @@ import { useObjectURL } from '../../../hooks/useObjectURL';
 import { stopPropagation } from '../../../utils/keyboard';
 import { ImageEditor } from '../../../components/image-editor';
 import { ModalWide } from '../../../styles/Modal.css';
-import { createUploadAtom, UploadSuccess } from '../../../state/upload';
+import { UploadSuccess } from '../../../state/upload';
 import { CompactUploadCardRenderer } from '../../../components/upload-card';
 import { useCapabilities } from '../../../hooks/useCapabilities';
+import { useUploadAtom } from '../../../hooks/useUploadAtom';
 
 type ProfileProps = {
   profile: UserProfile;
@@ -62,10 +62,7 @@ function ProfileAvatar({ profile, userId }: ProfileProps) {
 
   const [imageFile, setImageFile] = useState<File>();
   const imageFileURL = useObjectURL(imageFile);
-  const uploadAtom = useMemo(() => {
-    if (imageFile) return createUploadAtom(imageFile);
-    return undefined;
-  }, [imageFile]);
+  const uploadAtom = useUploadAtom(imageFile);
 
   const pickFile = useFilePicker(setImageFile, false);
 

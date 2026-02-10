@@ -42,13 +42,14 @@ import { useMediaAuthentication } from '../../../hooks/useMediaAuthentication';
 import { useMatrixClient } from '../../../hooks/useMatrixClient';
 import { useFilePicker } from '../../../hooks/useFilePicker';
 import { CompactUploadCardRenderer } from '../../../components/upload-card';
-import { createUploadAtom, UploadSuccess } from '../../../state/upload';
+import { UploadSuccess } from '../../../state/upload';
 import { AsyncStatus, useAsyncCallback } from '../../../hooks/useAsyncCallback';
 import { MemberPowerTag, MemberPowerTagIcon, StateEvent } from '../../../../types/matrix/room';
 import { useAlive } from '../../../hooks/useAlive';
 import { BetaNoticeBadge } from '../../../components/BetaNoticeBadge';
 import { getPowerTagIconSrc } from '../../../hooks/useMemberPowerTag';
 import { creatorsSupported } from '../../../utils/matrix';
+import { useUploadAtom } from '../../../hooks/useUploadAtom';
 
 type EditPowerProps = {
   maxPower: number;
@@ -74,10 +75,7 @@ function EditPower({ maxPower, power, tag, onSave, onClose }: EditPowerProps) {
   const uploadingIcon = iconFile && !tagIcon;
   const tagIconSrc = tagIcon && getPowerTagIconSrc(mx, useAuthentication, tagIcon);
 
-  const iconUploadAtom = useMemo(() => {
-    if (iconFile) return createUploadAtom(iconFile);
-    return undefined;
-  }, [iconFile]);
+  const iconUploadAtom = useUploadAtom(iconFile);
 
   const handleRemoveIconUpload = useCallback(() => {
     setIconFile(undefined);
