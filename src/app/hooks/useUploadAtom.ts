@@ -10,4 +10,3 @@ export const useUploadAtom = (file: TUploadContent | undefined): TUploadAtom | u
 
   return atom;
 };
-
